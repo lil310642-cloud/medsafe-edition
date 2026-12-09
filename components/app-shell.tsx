@@ -17,11 +17,11 @@ const DispatchMap = dynamic(() => import('./dispatch-map'), {
   loading: () => <div className="size-full animate-pulse bg-secondary" />,
 })
 
-const TABS = ['Command Center', 'Dispatch', 'Hospitals', 'Patients', 'Resources'] as const
+const TABS = ['Dispatch', 'Hospitals', 'Patients', 'Command Center', 'Resources'] as const
 type Tab = (typeof TABS)[number]
 
 function Shell() {
-  const [tab, setTab] = useState<Tab>('Command Center')
+  const [tab, setTab] = useState<Tab>('Dispatch')
   const { state } = useStore()
   const active = state.incidents.filter((i) => i.status !== 'completed').length
   const available = state.ambulances.filter((a) => a.status === 'available').length
@@ -105,7 +105,7 @@ function Shell() {
         )}
       </main>
       <footer className="border-t border-border px-4 py-2 text-center text-xs text-muted-foreground">
-        MedSafe &middot; Demonstration prototype. Fleet, incidents and hospital capacity are simulated; no ambulance is dispatched by this app. For a real emergency in Saudi Arabia, call 997.
+        MedSafe &middot; Simulation prototype · For a real emergency in Saudi Arabia, call 997.
       </footer>
     </div>
   )
