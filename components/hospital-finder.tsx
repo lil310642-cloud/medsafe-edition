@@ -12,6 +12,7 @@ export function HospitalFinder() {
 
   return (
     <section className="flex flex-col gap-4 rounded-lg border border-border bg-card p-4">
+      <p className="rounded-md bg-amber-500/10 px-3 py-2 text-xs text-amber-800">Illustrative hospital directory and capacity figures. No live hospital bed or acceptance system is connected.</p>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Nearest suitable hospital</h3>
