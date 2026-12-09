@@ -79,7 +79,7 @@ export function Resources() {
 
       <div className="flex flex-col gap-4">
         <section className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">SRCA fleet</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Demo ambulance fleet</h3>
           {state.ambulances.map((a) => (
             <div key={a.id} className="flex items-center justify-between gap-2 text-xs">
               <span className="font-mono">{a.callSign}</span>
