@@ -175,9 +175,11 @@ export function EmergencyForm() {
         </label>
       </div>
 
+      <p className="rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-800">Demo simulation only: this does not contact the Saudi Red Crescent, dispatch a real ambulance, or notify a hospital. In a real emergency, call 997.</p>
+
       <Button type="submit" disabled={busy} size="lg" className="w-full font-semibold">
         {busy ? <Loader2 className="animate-spin" /> : <Siren />}
-        {busy ? 'Dispatching...' : 'Dispatch ambulance'}
+        {busy ? 'Running demo...' : 'Run demo dispatch'}
       </Button>
 
       {step && (

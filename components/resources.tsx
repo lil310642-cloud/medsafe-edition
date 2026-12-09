@@ -12,9 +12,10 @@ export function Resources() {
 
   return (
     <div className="grid gap-4 lg:grid-cols-3">
+      <p className="rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 lg:col-span-3">Simulation controls only. Changes here do not update Saudi Red Crescent vehicles or real hospital resources.</p>
       <section className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 lg:col-span-2">
         <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          Hospitals (edit live, affects next dispatch)
+          Demo hospital data (edit for next simulation)
         </h3>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
@@ -78,7 +79,7 @@ export function Resources() {
 
       <div className="flex flex-col gap-4">
         <section className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">SRCA fleet</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Demo ambulance fleet</h3>
           {state.ambulances.map((a) => (
             <div key={a.id} className="flex items-center justify-between gap-2 text-xs">
               <span className="font-mono">{a.callSign}</span>
