@@ -49,6 +49,7 @@ export function CommandCenter() {
 
   return (
     <div className="flex flex-col gap-4">
+      <p className="rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-800">Demo analytics: all fleet, incident and hospital figures shown here are generated or edited within this prototype, not live operational feeds.</p>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
         <Stat label="Active incidents" value={active.length} />
         <Stat label="Critical" value={critical} />
