@@ -17,11 +17,11 @@ const DispatchMap = dynamic(() => import('./dispatch-map'), {
   loading: () => <div className="size-full animate-pulse bg-secondary" />,
 })
 
-const TABS = ['Dispatch', 'Hospitals', 'Patients', 'Command Center', 'Resources'] as const
+const TABS = ['Command Center', 'Dispatch', 'Hospitals', 'Patients', 'Resources'] as const
 type Tab = (typeof TABS)[number]
 
 function Shell() {
-  const [tab, setTab] = useState<Tab>('Dispatch')
+  const [tab, setTab] = useState<Tab>('Command Center')
   const { state } = useStore()
   const active = state.incidents.filter((i) => i.status !== 'completed').length
   const available = state.ambulances.filter((a) => a.status === 'available').length
@@ -55,7 +55,7 @@ function Shell() {
         </div>
       </header>
 
-      <nav className="flex gap-1 border-b border-border px-4" aria-label="Sections">
+      <nav className="flex gap-1 overflow-x-auto border-b border-border px-4" aria-label="Sections">
         {TABS.map((t) => (
           <button
             key={t}
@@ -64,7 +64,7 @@ function Shell() {
             aria-current={tab === t ? 'page' : undefined}
             className={`border-b-2 px-3 py-2 text-sm ${tab === t ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
           >
-            {t}
+            {t === 'Command Center' ? 'Overview' : t}
           </button>
         ))}
       </nav>
