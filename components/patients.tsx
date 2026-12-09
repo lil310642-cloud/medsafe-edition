@@ -13,12 +13,7 @@ interface PatientRecord {
   contact: string
 }
 
-const SEED: PatientRecord[] = [
-  { id: 'P-1001', name: 'Abdullah Al-Qahtani', age: '58', bloodGroup: 'O+', allergies: 'Penicillin', conditions: 'Hypertension, Type 2 diabetes', contact: '+966 50 123 4567' },
-  { id: 'P-1002', name: 'Noura Al-Harbi', age: '29', bloodGroup: 'A-', allergies: 'None', conditions: 'Pregnancy (34 weeks)', contact: '+966 55 987 6543' },
-  { id: 'P-1003', name: 'Faisal Al-Otaibi', age: '41', bloodGroup: 'B+', allergies: 'Aspirin', conditions: 'Asthma', contact: '+966 54 222 3344' },
-]
-
+const SEED: PatientRecord[] = []
 const input =
   'w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring'
 
@@ -102,7 +97,7 @@ export function Patients() {
 
       <section className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4 lg:col-span-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Patient medical records</h3>
+          <div><h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Patient medical records</h3><p className="mt-1 text-[11px] text-muted-foreground">Demo records are stored only in this browser session and are not connected to hospital systems.</p></div>
           <input
             type="search"
             placeholder="Search name, ID, condition"
