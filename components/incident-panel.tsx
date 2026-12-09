@@ -32,7 +32,7 @@ export function IncidentPanel() {
   if (!incident)
     return (
       <div className="rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
-        Pick a sample scenario and press Dispatch. The AI triage, hospital scores, ambulance ranking and live route
+        Choose a demo scenario and run demo dispatch. The AI triage, hospital scores, ambulance ranking and live route
         will appear here.
       </div>
     )
