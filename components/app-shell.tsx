@@ -42,10 +42,7 @@ function Shell() {
           </div>
         </div>
         <div className="flex items-center gap-4 text-xs">
-          <span className="flex items-center gap-1.5">
-            <span className="size-2 animate-pulse rounded-full bg-success" aria-hidden="true" />
-            Live
-          </span>
+          <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-1 font-semibold text-amber-700">DEMO MODE</span>
           <span className="font-mono text-muted-foreground">
             {active} active &middot; {available} units free
           </span>
@@ -71,6 +68,10 @@ function Shell() {
           </button>
         ))}
       </nav>
+
+      <div className="border-b border-amber-500/30 bg-amber-500/10 px-4 py-2 text-center text-xs font-medium text-amber-800">
+        Demonstration only · Simulated ambulance fleet and hospital capacity · Not connected to emergency services
+      </div>
 
       <main className="flex flex-1 flex-col">
         <div className={tab === 'Dispatch' ? 'flex flex-1 flex-col sm:flex-row' : 'hidden'}>
@@ -104,7 +105,7 @@ function Shell() {
         )}
       </main>
       <footer className="border-t border-border px-4 py-2 text-center text-xs text-muted-foreground">
-        MedSafe &middot; Every second counts. Demo prototype with simulated fleet &amp; hospital data. Emergency: {EMERGENCY_NUMBER}
+        MedSafe &middot; Demonstration prototype. Fleet, incidents and hospital capacity are simulated; no ambulance is dispatched by this app. For a real emergency in Saudi Arabia, call 997.
       </footer>
     </div>
   )
