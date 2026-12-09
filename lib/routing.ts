@@ -7,8 +7,11 @@ export interface RouteResult {
   source: 'osrm' | 'direct'
 }
 
-/** Road-network route from the public OSRM server, falling back to a straight line if it is slow or down. */
+/** Use road routing when online; calculate a clearly marked approximate fallback offline. */
 export async function fetchRoute(points: LatLng[]): Promise<RouteResult> {
+  if (typeof navigator !== 'undefined' && !navigator.onLine) {
+    return { path: points, km: pathKm(points) * 1.3, source: 'direct' }
+  }
   const coords = points.map((p) => `${p.lng.toFixed(5)},${p.lat.toFixed(5)}`).join(';')
   try {
     const res = await fetch(
@@ -21,7 +24,7 @@ export async function fetchRoute(points: LatLng[]): Promise<RouteResult> {
       return { path, km: data.routes[0].distance / 1000, source: 'osrm' }
     }
   } catch {
-    // fall through to the direct line
+    // Fall back to a straight-line estimate if routing is unavailable.
   }
   return { path: points, km: pathKm(points) * 1.3, source: 'direct' }
 }
